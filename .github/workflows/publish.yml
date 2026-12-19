@@ -1,0 +1,42 @@
+# Publishes this n8n community node package to npm on every version tag push,
+# with an npm provenance statement (required by n8n since May 1, 2026).
+#
+# One-time setup: either add npm Trusted Publishing for this repo and
+# workflow (publish.yml) in the package settings on npmjs.com, or add an
+# NPM_TOKEN secret (granular token, publish rights for this package only).
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+
+    permissions:
+      # Required to mint an OIDC token for npm provenance attestation.
+      id-token: write
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+
+      - name: Install dependencies
+        run: 'npm install --no-audit --no-fund'
+
+      - name: Release
+        # Lint and build run as part of the release.
+        run: |
+          [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
