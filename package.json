@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-bos-labs",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n nodes for Bos Labs tools: PDF, DOCX & scanned PDF to Markdown for RAG, and Whisper audio/video transcription with SRT/VTT",
 	"license": "MIT",
 	"homepage": "https://github.com/boslabs/n8n-nodes-bos-labs",
@@ -56,5 +56,8 @@
 	},
 	"peerDependencies": {
 		"n8n-workflow": "*"
+	},
+	"publishConfig": {
+		"access": "public"
 	}
 }
